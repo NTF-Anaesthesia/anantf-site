@@ -28,6 +28,7 @@ suggest adding them to this repo:
 | Official department documents (guidelines, policies, protocols) | The department's Microsoft Teams group |
 | Department profile, recruitment, fellowship and residency information | The official hospital site (ntfgh.com.sg) or NUHS careers |
 | Posting handbooks, rotas, internal contacts and access details | The department intranet / Teams |
+| Members-only guides (resident, senior resident, AC) | https://guides.anantf.com, behind the shared sign-in (repo `NTF-Anaesthesia/guides`); never this repo |
 | Teaching slides that colleagues should be able to update themselves | Google Drive, shared with edit access, so no one has to go through this repo |
 | Specialised web pages and web apps | This repo |
 
@@ -47,7 +48,8 @@ belongs instead. Many of the people editing here are not technical, so explain t
 ## Rules that apply everywhere
 
 - Drafts live behind `draft.html` (noindex); don't link them from the homepage, navigation or hubs.
-- Main navigation: Airway, Regional Anaesthesia, POCUS, EEG, Exam Prep. Don't add department, recruitment or handbook pages.
+- Main navigation: Airway, Regional Anaesthesia, POCUS, EEG, Exam Prep, Guides (Guides links to https://anantf.com/guides,
+  which forwards to https://guides.anantf.com). Don't add department, recruitment or handbook pages.
 - Unlisted apps (`popliteal/`, `brachial-plexus/`, `spinal/`, `truncal/`, `head-neck/`, `lower-limb/`, `upper-limb/`,
   `blocks/`, `plexus/`, `popliteal-animation/`, `babymo/`, `qbank/`, `mo/`, `ot/`, `tci/`) are not linked from the homepage and keep
   their `noindex` tags.
@@ -73,10 +75,13 @@ latest version` button (see [docs/RULES.md](docs/RULES.md)).
 
 ## Removed content (do not restore unless explicitly requested)
 
-- The AC guide, its redirect and editing tools; never publish readable copies of the former guide.
+- The AC guide, its redirect and editing tools; never publish readable copies of the former guide. The guides now live
+  behind a sign-in at https://guides.anantf.com (repo `NTF-Anaesthesia/guides`); never restore guide text into this
+  repo or any public page.
 - The department pages (About us, Why join us, For clinical fellows), the Senior resident guide and the encrypted
   MOPEX / MO handbook (`mopex/`, `tools/encrypt-mopex.mjs`). Department and recruitment content belongs on
-  ntfgh.com.sg and the handbook on the intranet.
+  ntfgh.com.sg and the handbook on the intranet. The Senior resident guide's new home is the signed-in guides site
+  above, never this repo.
 
 ## Owner decisions and setup
 
