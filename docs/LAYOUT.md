@@ -8,6 +8,7 @@ What each folder is. Linked from `AGENTS.md`.
 | `exams/`, `exams.html` | Moved to the `exams` repo (https://exams.anantf.com, 24 Oct 2026). Here: redirect pages only; nav label "Exam Prep" links there | — |
 | Regional anaesthesia app (all regional folders) | Moved to the `regional` repo (https://regional.anantf.com); redirect stubs stay here | — |
 | `mo/`, `babymo/`, `qbank/` | Moved to the `mo` repo (mo.anantf.com, 23 Oct 2026). Here: redirect pages and retired service workers only | No (unlisted) |
+| `guides/` | Forward to the signed-in guides site (https://guides.anantf.com, repo `NTF-Anaesthesia/guides`, 6 Dec 2026). Never guide text here | Yes (main navigation) |
 | `draft.html` | Drafts hub: unreviewed teaching pages, not linked from anywhere | No (unlisted) |
 | `pocus/` | Moved to the `pocus` repo (https://pocus.anantf.com, 24 Oct 2026). Here: redirect pages only | In main navigation (noindex), links there |
 | `eeg/`, `bis/` | Moved to the `eeg` repo (https://eeg.anantf.com, 24 Oct 2026). Here: redirect pages, plus `eeg/fonts/Hind-*.woff2` and its README, which the TCI pump still loads | In main navigation (noindex), links there |
