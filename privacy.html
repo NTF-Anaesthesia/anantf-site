@@ -39,10 +39,10 @@ body{background:#f7f5ef;color:#272722}
 <main id="main" class="privacy">
 <h1>Privacy</h1>
 <p class="lead">How anantf.com and its apps handle your information.</p>
-<p class="updated">Last updated 6 Dec 2026</p>
+<p class="updated">Last updated 6 Dec 2026. The shared sign-in and the guides are not open yet; this page will be updated before they open.</p>
 
 <h2>Who runs this site</h2>
-<p>anantf.com (NTF Anaesthesia) is a teaching site built by two NTFGH anaesthetists, as the <a href="/">home page</a> describes. This page covers anantf.com and the apps at addresses ending in .anantf.com. The NAPS 2026 conference site (naps2026.anantf.com) is a separate site and is not covered here.</p>
+<p>anantf.com (NTF Anaesthesia) is a teaching site built and run by two NTFGH anaesthetists personally (“we” on this page), as the <a href="/">home page</a> describes. It is not an official Ng Teng Fong General Hospital or NUHS site, and the hospital's privacy notice does not cover it. This page covers anantf.com and the apps at addresses ending in .anantf.com. The NAPS 2026 conference site (naps2026.anantf.com) is a separate site and is not covered here.</p>
 
 <h2>The short version</h2>
 <ul>
@@ -52,49 +52,40 @@ body{background:#f7f5ef;color:#272722}
 </ul>
 
 <h2>Reading the site</h2>
-<p>anantf.com is hosted by GitHub Pages, and the apps on .anantf.com addresses are run on Cloudflare. Like any web host, they receive your IP address and browser details so they can deliver the pages.</p>
-<p>Fonts and design files come from anantf.com's own addresses, with two exceptions: one page of the regional anaesthesia app loads its fonts from Google Fonts, and the Baby MO test, the MO guide, the question bank and Journal club load design code from core.anawj.com, one of the maintainers' own sites.</p>
-<p>The teaching apps (regional anaesthesia, POCUS, EEG, airway, the TCI emulator, the MO guide, the question bank and the theatre simulator) keep your progress and settings in your own browser only; nothing is sent to us. The MO guide forgets a patient weight you enter after 6 hours. The patient monitor simulator passes settings between your devices through a temporary room, which is deleted after 24 hours without use.</p>
+<p>anantf.com and edit.anantf.com are hosted by GitHub Pages, and the apps on the other .anantf.com addresses are run on Cloudflare. Like any web host, they receive your IP address and browser details so they can deliver the pages.</p>
+<p>Fonts, style and script files come from anantf.com's own addresses, with these exceptions: one page of the regional anaesthesia app loads its fonts from Google Fonts; and the regional anaesthesia app, the MO home page, the Baby MO test, the MO guide, the question bank and Journal club load style and script files from core.anawj.com, a site run by one of us.</p>
+<p>The teaching apps (regional anaesthesia, POCUS, EEG, airway, the TCI emulator, the MO guide, the question bank and the theatre simulator) keep your progress and settings in your own browser only; nothing is sent to us. The MO guide keeps a patient's weight, height and sex only in the open browser tab and forgets them after 6 hours. The patient monitor simulator passes settings between your devices through a temporary room, which is deleted after 24 hours without use.</p>
 
-<h2>Signing in with Google</h2>
-<p>The guides at guides.anantf.com, and for members the SAQ marker, the Baby MO test faculty pages and Journal club, use one shared sign-in at id.anantf.com. When you sign in, Google tells us your Google account ID, your name and your email address. We ask Google only for these basic details (its standard “email” and “profile” permissions), never for your mail, files, contacts or calendar. Google's profile permission also covers your profile picture; we do not keep it.</p>
-<p>The sign-in service keeps:</p>
-<ul>
-<li>your Google account ID, name and email address;</li>
-<li>your level (resident, senior resident or consultant) and any access tags, such as Journal club;</li>
-<li>who added you, and when;</li>
-<li>your sign-in sessions: when each started and when it was last used;</li>
-<li>a log of membership changes: who added, changed or removed whom, and when.</li>
-</ul>
-<p>This is stored on Cloudflare. The sign-in and guides pages load no scripts from other companies.</p>
+<h2>Signing in with Google (being set up)</h2>
+<p>We are setting up one shared sign-in at id.anantf.com, first for new department guides at guides.anantf.com. It is not open yet. Until it opens, the SAQ marker uses an access code, and the Baby MO test and Journal club use their own Google sign-in, described below.</p>
+<p>When you sign in at id.anantf.com, Google tells us your Google account ID, your name and your email address. We ask Google only for these basic details (its standard “email” and “profile” permissions), never for your mail, files, contacts or calendar. Google's profile permission also covers your profile picture; our sign-in does not keep it.</p>
+<p>While it is being tested, id.anantf.com stores none of these details. Signing in there sets one test cookie for anantf.com and all its subdomains: your browser sends it with every request to them, including pages that do not use it and pages hosted by GitHub. It holds the time and a random code, not your name or email, and scripts on the page cannot read it. A second cookie, lasting 10 minutes, checks that the reply really came from Google. Cloudflare keeps short-term request logs for id.anantf.com to help us fix faults; for a sign-in they note the time and, for a work or school Google account, its organisation’s domain.</p>
+<p>Before the sign-in and the guides open, this page will be updated to list exactly what they keep, who can see it and for how long.</p>
 
-<h2>Cookies and storage in your browser</h2>
-<p>Signing in sets one cookie, <code>__Secure-ntf_sid</code>, for anantf.com and its subdomains. It holds a random code that keeps you signed in, so you sign in once for the whole site. Scripts on the page cannot read it. It lasts up to 400 days, is renewed while you keep using the site, and is removed when you sign out. While you are signing in, id.anantf.com also sets a short-lived cookie for 10 minutes to check that the reply really came from Google.</p>
-<p>The site sets no advertising or tracking cookies. Some apps keep things on your device in your browser's storage: your progress and settings, drafts of your SAQ answers, a random device ID for the SAQ marker's daily limit, and Journal club's catalogue and any papers you save for offline reading. The Baby MO test and Journal club also keep a Firebase sign-in in your browser. Clearing this site's data in your browser removes all of these.</p>
-
-<h2>The guides</h2>
-<p>Each saved edit to a guide keeps the text, the editor's name, the time and an optional note. Older versions are kept so a change can be undone; nothing is deleted. Text you have not yet saved stays only in the open browser tab and is cleared when you sign out.</p>
-<p>Members who can read a guide can see who edited it and when. Members can see the colleagues they have invited. The site's admins can see the full member list with each person's level and tags. Copies of the sign-in and guides databases are backed up every night to private storage kept by the maintainers.</p>
+<h2>Storage in your browser</h2>
+<p>The site sets no advertising or tracking cookies. Some apps keep things on your device in your browser's storage: your progress and settings; the Baby MO test's name box and any sitting not yet saved; the SAQ marker's access token, drafts of your answers and a random device ID for its daily limit; and Journal club's copy of your member details, its catalogue, your reading places, recent searches and any papers you save for offline reading. The Baby MO test and Journal club also keep a Firebase sign-in in your browser. Clearing the site data for these addresses in your browser removes all of these.</p>
 
 <h2>SAQ marker</h2>
-<p>To mark an answer, the marker at exams.anantf.com sends the question and your answer to Anthropic's Claude AI model, which sends back the mark. The site does not keep your answer or the question.</p>
-<p>For each use it keeps the time, the essay number, the score, the AI model used and its cost, and a scrambled form of your device ID and IP address, used to apply the daily limits. Wrong access-code tries are counted per scrambled IP address per day.</p>
+<p>To mark an answer or write a model answer, the SAQ marker on the exams site sends the question (and, when marking, your answer) to Anthropic's Claude AI model. When you type your own question, it is also sent to a smaller Claude model that picks the closest model answers. The site does not keep your answer or the question.</p>
+<p>For each use it keeps the time, the essay number, the score, the AI model used and its cost, and a coded (hashed) form of your device ID and IP address. These cannot be turned back into your device ID or IP address, but they let the marker link your uses to apply its daily limits. Wrong access-code tries are counted per coded IP address per day. These records are kept until we delete them.</p>
 
 <h2>Baby MO test</h2>
-<p>The Baby MO test at mo.anantf.com/test/ runs on Google Firebase, and the page loads Firebase's code from Google. MOs enter their name and the shared passphrase. Each sitting keeps the MO's name and cohort, start and finish times, the questions as shown, the answers picked, the score and whether it was a pass. MOs can see their own results; faculty can see everyone's. For faculty, it keeps each member's email address, name and role, and a request to join keeps the email address, name and time of the request.</p>
+<p>The Baby MO test runs on Google Firebase, and the page loads Firebase's code from Google. MOs enter their name and the shared passphrase; each login keeps the name, the passphrase entered and the time. Each sitting keeps the MO's name and cohort, start and finish times, the questions as shown, the answers picked, the score and whether it was a pass, and a counter keeps how many sittings each name has started. MOs can see their own results; faculty can see everyone's results and logins. Results are kept until a faculty admin deletes them.</p>
+<p>Faculty sign in with Google through Firebase, which keeps your Google account's email address, name and profile picture link in that Firebase project. The test keeps each faculty member's email address, name and role, and a request to join keeps the email address, name and time of the request.</p>
 
 <h2>Journal club</h2>
-<p>Journal club at journalclub.anantf.com is for invited members. It runs on Google Firebase, with files stored on Cloudflare. It keeps each member's email address, name and role, and what members add: papers, notes, sessions, reading lists and saved searches. Notes are private by default, and a private note can be read only by the person who wrote it. Uploaded PDFs and slides are stored, and their text is indexed so members can search it; shared notes are indexed too, private notes never.</p>
-<p>PowerPoint files are sent to CloudConvert to make a PDF copy. Looking up a paper sends its DOI or PubMed ID to Crossref, PubMed and Unpaywall.</p>
+<p>Journal club is for invited members. It runs on Google Firebase, with files stored on Cloudflare. Members sign in with Google through Firebase, which keeps your Google account's email address, name and profile picture link in that Firebase project. The club keeps each member's email address, name and role; what members add: papers, notes, sessions, slides, reading lists and saved searches; and the last 20 papers you opened, so they follow you across devices.</p>
+<p>Notes are private by default: other members and Journal club admins cannot read a private note in the app. Reading lists can be private or shared; Journal club admins can see every list, including private ones. Uploaded PDFs and slides are stored, and their text is indexed so members can search it; shared notes are indexed too, private notes never.</p>
+<p>Looking up a paper sends its DOI, PubMed ID or title to Crossref, PubMed and Unpaywall. When an admin asks the club to fill in missing details, text from the first pages of an uploaded PDF may be sent to an AI model (Meta's Llama, run by Cloudflare) to write an abstract. PowerPoint files are sent to CloudConvert to make a PDF copy. If you paste a share link for slides, our server downloads the file from where the link points, such as Google, Microsoft or Dropbox.</p>
 
 <h2>Suggesting a page edit</h2>
-<p>The page editor keeps your name and your suggested changes in your browser until you send them. “Send on GitHub” opens a public GitHub issue under your own GitHub account; “Copy” lets you send them in a message instead.</p>
+<p>The page editor keeps your suggested changes in your browser until you clear the list, and your name until you clear this site's data. “Send on GitHub” opens a public GitHub issue under your own GitHub account; “Copy” lets you send them in a message instead.</p>
 
-<h2>Links to other sites</h2>
-<p>Pages link to journals, videos and other sites. Those sites have their own privacy policies.</p>
+<h2>Other companies, and who can reach the data</h2>
+<p>The companies named on this page (Google, Anthropic, CloudConvert, Crossref, PubMed, Unpaywall, Cloudflare and GitHub) handle what they receive under their own privacy policies, not ours. We, as the people who run the databases, can technically reach everything stored in them. Pages also link to journals, videos and other sites, which have their own privacy policies.</p>
 
 <h2>Being removed, or asking a question</h2>
-<p>Email <a href="mailto:contact@anantf.com">contact@anantf.com</a> to be removed from the sign-in, to ask what is kept about you, or with any question about this page. When a member is removed, their sign-in sessions end at once. The membership log and names on past guide edits stay, as part of the guides' history.</p>
+<p>Email <a href="mailto:contact@anantf.com">contact@anantf.com</a> to have your records in any of the apps above (including Journal club and the Baby MO test) removed or changed, to ask what is kept about you, or with any question about this page.</p>
 
 <h2>Changes to this page</h2>
 <p>This page is updated when the site changes. The date at the top shows the last change.</p>
