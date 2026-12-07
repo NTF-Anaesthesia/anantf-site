@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Going back (browser Back or Forward, or the bar's back button) returns each screen to where it was scrolled; a
+  screen opened forward starts at the top, and a [source] link on References now jumps to that source (7 Dec 2026).
+
 ## 0.2.0 (21 Oct 2026)
 
 - Pump emulator (`tci/pump/`): an operable Space plus Perfusor running propofol TCI (1% and 2%, 50 mL syringe;

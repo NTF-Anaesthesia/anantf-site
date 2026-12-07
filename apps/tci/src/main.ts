@@ -432,17 +432,43 @@ function applyTheme() {
   try { if (S.theme === 'system') localStorage.removeItem('tci-theme'); else localStorage.setItem('tci-theme', S.theme); } catch { /* ignore */ }
 }
 
+// Each screen's scroll position, so going back (browser Back or Forward, or a bar back button to a shallower screen)
+// lands where the user was; a screen opened forward starts at the top. Every screen is one page changing its hash, and
+// the browser's own restore races the redraw (it lost refs and, on a slow phone, the tabs), so this router owns the
+// scroll between screens. An entry it has seen carries { tci: 1 } in history.state: a link click fires popstate too, so
+// popstate can't tell a return visit from a fresh link. Leaving the page (pump, a DOI) hands the entry back to the
+// browser, so coming back to this page still finds its place.
+const scrollAt = new Map<string, number>();
+let shownKey: string | null = null;
+const ownScroll = (on: boolean) => { if ('scrollRestoration' in history) history.scrollRestoration = on ? 'manual' : 'auto'; };
+addEventListener('pagehide', () => ownScroll(false));
+addEventListener('pageshow', () => ownScroll(true));
+
 let current: Screen = matchScreen;
 function route() {
   const name = (location.hash.replace(/^#\/?/, '').split('?')[0] || 'match');
+  const from = current;
   current = SCREENS[name] ?? matchScreen;
+  // one key per screen and query: the home screen answers to '', '#/', '#/match' and any unknown name
+  const query = location.hash.split('?')[1];
+  const key = (SCREENS[name] ? name : 'match') + (query ? `?${query}` : '');
+  const seen = !!history.state?.tci;
+  if (!seen) history.replaceState({ ...history.state, tci: 1 }, '');
+  const moved = shownKey !== null && key !== shownKey;
+  if (moved) scrollAt.set(shownKey!, scrollY);
+  const restore = moved && (seen || (!!from.back && !current.back)) ? scrollAt.get(key) : undefined;
+  shownKey = key;
   const root = document.getElementById('root')!;
   root.innerHTML = `<header class="app-bar app-bar--inline"><div class="app-bar-row"><div class="app-bar-lead">${current.back ? `<a class="app-bar-btn app-back" href="${current.back[0]}">${current.back[1]}</a>` : ''}</div><h1 class="app-bar-title">${esc(current.title)}</h1><div class="app-bar-trail"></div></div></header>
     <main class="app-main" id="main">${current.back ? '' : `<h1 class="app-large-title" aria-hidden="true" style="margin-top:4px">${esc(current.title)}</h1>`}${current.html()}</main>
     <nav class="app-tabbar" aria-label="Sections"><div class="app-tabbar-inner">${TABS.map(([id, label]) =>
       `<a class="app-tab" href="#/${id}" ${current.tab === id ? 'aria-current="page"' : ''}><span class="app-tab-icon"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[id]}</svg></span>${label}</a>`).join('')}</div></nav>`;
+  // forward: top first, so a screen's own update can still scroll (refs?k= jumps to that source); back: restore once
+  // the new screen is drawn; a redraw in place (same key) leaves the scroll to its caller; the page's first screen
+  // leaves it to the browser (a reload or Back from another page puts it back)
+  if (restore !== undefined) { current.update?.(); window.scrollTo(0, restore); return; }
+  if (moved) window.scrollTo(0, 0);
   current.update?.();
-  window.scrollTo(0, 0);
 }
 
 function readNumber(v: string) { const n = parseFloat(v); return Number.isFinite(n) ? n : NaN; }

@@ -38,6 +38,52 @@ for (const scheme of ['light', 'dark']) {
   if (errors.length) { failures++; console.log(errors.join('\n')); }
   await ctx.close();
 }
+// Going back lands where the screen was scrolled (browser Back, and the bar's back button); forward starts at the top.
+// A short, slow phone so More scrolls too. Taps go through el.click() so Playwright doesn't scroll the link into view first.
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 520 }, isMobile: true, hasTouch: true });
+  await ctx.route(/^https:\/\/doi\.org\//, (r) => r.fulfill({ contentType: 'text/html', body: '<p>source</p>' }));
+  const page = await ctx.newPage();
+  // a slow phone: the browser's own restore races the redraw and loses (a fast desktop hides it)
+  await (await ctx.newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: 6 });
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  const y = () => page.evaluate(() => Math.round(scrollY));
+  const tap = (sel) => page.locator(sel).first().evaluate((e) => e.click());
+  const settle = () => page.waitForTimeout(400);
+  const expect = async (what, want) => { const got = await y(); if (got !== want) { failures++; console.log(`FAIL scroll: ${what}: scrollY ${got}, want ${want}`); } };
+  await page.goto(`${BASE}#/match`); await page.waitForSelector('#main');
+  await page.evaluate(() => scrollTo(0, 500)); await settle();
+  await expect('match scrolls', 500);
+  await tap('a.app-tab[href="#/more"]'); await settle();
+  await expect('More opens at the top', 0);
+  await page.evaluate(() => scrollTo(0, 120)); await settle();
+  await tap('a[href="#/assumptions"]'); await settle();
+  await expect('Assumptions opens at the top', 0);
+  await page.evaluate(() => scrollTo(0, 700)); await settle();
+  await page.goBack(); await settle();
+  await expect('browser Back to More', 120);
+  await page.goForward(); await settle();
+  await expect('browser Forward to Assumptions', 700);
+  await tap('a.app-back'); await settle();
+  await expect('bar back button to More', 120);
+  await page.goBack(); await page.goBack(); await page.goBack(); await settle();
+  if (!page.url().endsWith('#/match')) { failures++; console.log(`FAIL scroll: three Backs should reach match, at ${page.url()}`); }
+  await expect('browser Back to match', 500);
+  await page.goto(`${BASE}#/refs`); await page.waitForSelector('#main');
+  await page.evaluate(() => scrollTo(0, 300)); await settle();
+  await tap('a[href^="#/refs?k="]'); await settle();
+  if (await y() <= 300) { failures++; console.log(`FAIL scroll: a [source] link should jump down to its source, scrollY ${await y()}`); }
+  await page.goBack(); await settle();
+  await expect('browser Back from a source jump', 300);
+  await page.evaluate(() => scrollTo(0, 2000)); await settle();
+  await tap('a[href^="https://doi.org/"]'); await page.waitForURL(/doi\.org/);
+  await page.goBack(); await page.waitForSelector('#main'); await settle();
+  await expect('browser Back from a DOI page', 2000);
+  if (errors.length) { failures++; console.log(errors.join('\n')); }
+  console.log('scroll: back restores, forward at top');
+  await ctx.close();
+}
 await browser.close();
 console.log(failures ? `${failures} failure(s)` : 'e2e ok');
 process.exit(failures ? 1 : 0);
